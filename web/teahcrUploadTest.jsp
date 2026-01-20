@@ -37,6 +37,19 @@
             --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --primary-color: #4da6ff;
+            --secondary-color: #3d8bda;
+            --accent-color: #ff7b7b;
+            --text-color: #f0f0f0;
+            --light-text: #b0b0b0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -48,6 +61,8 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             line-height: 1.6;
+            padding-bottom: 50px; /* Space for fixed copyright */
+            transition: var(--transition);
         }
 
         /* Header Styles */
@@ -182,6 +197,73 @@
             color: var(--primary-color);
         }
 
+        /* Back to Top Button */
+        .back-button {
+            position: fixed;
+            bottom: 150px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+        }
+        
+        .back-button.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .back-button i {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            background: var(--secondary-color);
+        }
+
+        .back-button.visible:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Dark Mode Toggle - Left side */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 90px;
+            left: 1185px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            background: var(--secondary-color);
+        }
+
         /* Secondary Navigation */
         .secondary-nav {
             position: fixed;
@@ -194,6 +276,7 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             overflow-x: auto;
             white-space: nowrap;
+            transition: var(--transition);
         }
 
         .secondary-nav.scrolled {
@@ -233,7 +316,7 @@
 
         /* Main Content */
         .main-content {
-            margin-top: 120px;
+            margin-top: 70px;
             min-height: calc(100vh - 120px);
             padding: 2rem 0;
         }
@@ -258,9 +341,10 @@
             box-shadow: var(--shadow);
             padding: 1.5rem;
             position: sticky;
-            top: 120px;
+            top: 70px;
             height: calc(100vh - 140px);
             overflow-y: auto;
+            transition: var(--transition);
         }
 
         .sidebar-section {
@@ -333,6 +417,7 @@
             border-radius: 12px;
             box-shadow: var(--shadow);
             padding: 2rem;
+            transition: var(--transition);
         }
 
         .welcome-message {
@@ -394,6 +479,7 @@
             font-size: 1rem;
             transition: var(--transition);
             background-color: var(--bg-color);
+            color: var(--text-color);
         }
 
         .form-control:focus {
@@ -408,6 +494,10 @@
             background-repeat: no-repeat;
             background-position: right 1rem center;
             background-size: 16px 12px;
+        }
+
+        body.dark-mode select.form-control {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23b0b0b0' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
         }
 
         .btn {
@@ -452,6 +542,7 @@
             margin-bottom: 1.5rem;
             font-weight: 600;
             text-align: center;
+            transition: var(--transition);
         }
 
         .alert-success {
@@ -464,12 +555,20 @@
             color: #cc0000;
         }
 
-        /* Footer */
+        .form-note {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.85rem;
+            color: var(--light-text);
+        }
+
+        /* Footer - Updated as per second code */
         .footer {
-            background-color: #2c3e50;
+            background: #2c3e50;
             color: white;
-            padding: 3rem 0;
+            padding: 3rem 0 60px 0;
             margin-top: 3rem;
+            transition: var(--transition);
         }
 
         .footer-container {
@@ -512,13 +611,13 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.1);
             color: white;
             transition: var(--transition);
         }
 
         .social-link:hover {
-            background-color: var(--primary-color);
+            background: var(--primary-color);
             transform: translateY(-3px);
         }
 
@@ -531,13 +630,13 @@
         }
 
         .footer-heading::after {
-            content: "";
+            content: '';
             position: absolute;
             bottom: 0;
             left: 0;
             width: 40px;
             height: 2px;
-            background-color: var(--accent-color);
+            background: var(--accent-color);
         }
 
         .footer-links {
@@ -567,84 +666,42 @@
             font-size: 0.7rem;
         }
 
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer-contact-item i {
+            margin-top: 3px;
+            color: var(--accent-color);
+        }
+
+        /* Fixed Copyright - Updated as per second code */
         .copyright {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #2c3e50;
+            color: white;
             text-align: center;
-            padding-top: 2rem;
-            margin-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
             font-size: 0.85rem;
-            opacity: 0.7;
+            z-index: 1000;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
         }
 
-        /* Responsive Design */
-        @media (max-width: 1200px) {
-            .dashboard-layout {
-                grid-template-columns: 240px 1fr;
-                gap: 1.5rem;
-            }
+        body.dark-mode .copyright {
+            background: rgba(0, 0, 0, 0.95);
         }
 
-        @media (max-width: 992px) {
-            .dashboard-layout {
-                grid-template-columns: 1fr;
-            }
-            
-            .sidebar {
-                position: static;
-                height: auto;
-            }
-            
-            .secondary-nav {
-                top: 60px;
-            }
-            
-            .main-content {
-                margin-top: 110px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 1rem;
-            }
-            
-            .logo {
-                position: static;
-                transform: none;
-                margin: 0 auto;
-            }
-            
-            .mobile-menu-btn {
-                display: block;
-                position: absolute;
-                right: 1rem;
-            }
-            
-            .container {
-                padding: 0 1rem;
-            }
-            
-            .content-area {
-                padding: 1.5rem;
-            }
-            
-            .form-title {
-                font-size: 1.25rem;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .main-content {
-                padding: 1rem 0;
-            }
-            
-            .footer-container {
-                grid-template-columns: 1fr;
-            }
-            
-            .form-container {
-                padding: 0;
-            }
+        body.dark-mode .footer {
+            background: #1a252f;
         }
 
         /* Animation Classes */
@@ -695,6 +752,109 @@
                 transform: rotate(360deg);
             }
         }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .dashboard-layout {
+                grid-template-columns: 240px 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+                height: auto;
+            }
+            
+            .secondary-nav {
+                top: 60px;
+            }
+            
+            .main-content {
+                margin-top: 110px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .nav-left, .nav-right {
+                display: none;
+            }
+            
+            .logo {
+                position: static;
+                transform: none;
+                margin: 0 auto;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                right: 1rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .content-area {
+                padding: 1.5rem;
+            }
+            
+            .form-title {
+                font-size: 1.25rem;
+            }
+            
+            .back-button {
+                bottom: 80px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .dark-mode-toggle {
+                bottom: 80px;
+                left: 15px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 1rem 0;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .copyright {
+                padding: 0.6rem 0;
+                font-size: 0.75rem;
+            }
+            
+            .footer {
+                padding: 3rem 0 45px 0;
+            }
+            
+            .main-content {
+                margin-top: 120px;
+                min-height: calc(100vh - 165px);
+            }
+            
+            .form-container {
+                padding: 0;
+            }
+        }
     </style>
 </head>
 
@@ -707,16 +867,16 @@
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-left menu">
-            <a href="index.html"><i class="fas fa-home"></i> Home Page</a>
+            <a href="index.jsp"><i class="fas fa-home"></i> Home</a>
             <a href="about-us.html"><i class="fas fa-info-circle"></i> About Us</a>
             <a href="articles.html"><i class="fas fa-newspaper"></i> Our Articles</a>
         </div>
         <div class="logo">
-            <i class="fas fa-graduation-cap"></i> Student Portal
+            <i class="fas fa-graduation-cap"></i> E LEARNING
         </div>
         <div class="nav-right menu">
             <a href="contact-us.html"><i class="fas fa-envelope"></i> Contact Us</a>
-            <a href="sitemap.html"><i class="fas fa-sitemap"></i> Site Map</a>
+            <a href="sitemap.html"><i class="fas fa-sitemap"></i> Sitemap</a>
         </div>
         <button class="mobile-menu-btn" id="mobileMenuBtn">
             <i class="fas fa-bars"></i>
@@ -725,21 +885,22 @@
 
     <!-- Mobile Menu Overlay -->
     <div class="mobile-menu-overlay" id="mobileMenuOverlay">
-        <a href="index.html"><i class="fas fa-home"></i> Home Page</a>
+        <a href="index.jsp"><i class="fas fa-home"></i> Home</a>
         <a href="about-us.html"><i class="fas fa-info-circle"></i> About Us</a>
         <a href="articles.html"><i class="fas fa-newspaper"></i> Our Articles</a>
         <a href="contact-us.html"><i class="fas fa-envelope"></i> Contact Us</a>
-        <a href="sitemap.html"><i class="fas fa-sitemap"></i> Site Map</a>
+        <a href="sitemap.html"><i class="fas fa-sitemap"></i> Sitemap</a>
     </div>
 
-    <!-- Secondary Navigation -->
-    <div class="secondary-nav" id="secondaryNav">
-        <nav class="horizontal-nav">
-            <a href="techrProfile.jsp"><i class="fas fa-user"></i> View Profile</a>
-            <a href="teahcrUploadTest.jsp" class="active"><i class="fas fa-upload"></i> Upload Test</a>
-            <a href="TeacherLogOut"><i class="fas fa-sign-out-alt"></i> Log Out</a>
-        </nav>
-    </div>
+    <!-- Dark Mode Toggle (Left side) -->
+    <button class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Back to Top Button (Right side) -->
+    <button class="back-button" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
     <!-- Main Content -->
     <main class="main-content">
@@ -750,7 +911,7 @@
                     <!-- Categories Menu -->
                     <div class="sidebar-section">
                         <h4 class="sidebar-title">
-                            <i class="fas fa-list"></i> Teacher Menu
+                            <i class="fas fa-chalkboard-teacher"></i> Teacher DashBoard
                         </h4>
                         <ul class="sidebar-menu">
                             <li class="sidebar-item">
@@ -773,7 +934,7 @@
                 </aside>
 
                 <!-- Main Content Area -->
-                <div class="content-area animate-fadeIn delay-1">
+                <div class="content-area animate-fadeIn">
                     <h1 class="welcome-message">
                         <i class="fas fa-chalkboard-teacher"></i> Welcome, <%=name%>!
                     </h1>
@@ -792,7 +953,7 @@
                             
                             <div class="form-group">
                                 <label for="course" class="form-label">Course</label>
-                                <select name="course" class="form-control">
+                                <select name="course" class="form-control" required>
                                     <option value="" style="color:#666666">Select Course</option>
                                     <%
                                         try {
@@ -899,7 +1060,7 @@
         </div>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer - Updated as per second code -->
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-col">
@@ -961,13 +1122,17 @@
                 </div>
             </div>
         </div>
-        <div class="copyright" id="copyright">
-            &copy; Student Portal. All rights reserved. 
-            <span id="copyrightYear"></span>
-        </div>
     </footer>
 
+    <!-- Fixed Copyright - Updated as per second code -->
+    <div class="copyright">
+        &copy; <span id="currentYear"></span> E LEARNING. All rights reserved.
+    </div>
+
     <script>
+        // Set current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
         // Mobile menu toggle
         document.getElementById('mobileMenuBtn').addEventListener('click', function() {
             document.getElementById('mobileMenuOverlay').classList.toggle('active');
@@ -980,10 +1145,12 @@
             });
         });
         
-        // Navbar scroll effect
+        // Navbar scroll effect and back-to-top button visibility
         window.addEventListener('scroll', function() {
             const navbar = document.getElementById('navbar');
             const secondaryNav = document.getElementById('secondaryNav');
+            const backButton = document.getElementById('backToTop');
+            
             if (window.scrollY > 50) {
                 navbar.classList.add('scrolled');
                 secondaryNav.classList.add('scrolled');
@@ -991,10 +1158,66 @@
                 navbar.classList.remove('scrolled');
                 secondaryNav.classList.remove('scrolled');
             }
+            
+            // Show/hide back to top button
+            if (window.scrollY > 300) {
+                backButton.classList.add('visible');
+            } else {
+                backButton.classList.remove('visible');
+            }
         });
         
-        // Set copyright year
-        document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+        // Back to top functionality
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Dark mode toggle
+        document.getElementById('darkModeToggle').addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+            
+            // Save preference to localStorage
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Load saved theme preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const icon = darkModeToggle.querySelector('i');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else if (savedTheme === 'light') {
+                document.body.classList.remove('dark-mode');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                // Check system preference
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.body.classList.add('dark-mode');
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                }
+            }
+            
+            // Initial check for back-to-top button
+            if (window.scrollY > 300) {
+                document.getElementById('backToTop').classList.add('visible');
+            }
+        });
     </script>
 </body>
 </html>

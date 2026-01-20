@@ -45,6 +45,7 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             line-height: 1.6;
+            padding-bottom: 50px; /* Space for fixed copyright */
         }
 
         /* Header Styles */
@@ -228,9 +229,86 @@
             margin-right: 5px;
         }
 
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 4rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1);
+            background: var(--secondary-color);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 8rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            background: var(--secondary-color);
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            --primary-color: #4da6ff;
+            --secondary-color: #3d8bda;
+            --accent-color: #ff7b7b;
+            --text-color: #f0f0f0;
+            --light-text: #b0b0b0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .copyright {
+            background: rgba(0, 0, 0, 0.95);
+        }
+
+        body.dark-mode .secondary-nav {
+            background-color: var(--primary-color);
+        }
+
+        body.dark-mode .student-zone-card {
+            background-color: var(--primary-color);
+        }
+
         /* Main Content */
         .main-content {
-            margin-top: 120px;
+            margin-top: 70px;
             min-height: calc(100vh - 120px);
             padding: 2rem 0;
         }
@@ -255,7 +333,7 @@
             box-shadow: var(--shadow);
             padding: 1.5rem;
             position: sticky;
-            top: 120px;
+            top: 70px;
             height: calc(100vh - 140px);
             overflow-y: auto;
         }
@@ -441,11 +519,6 @@
             box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.2);
         }
 
-        textarea.form-control {
-            min-height: 120px;
-            resize: vertical;
-        }
-
         .form-note {
             font-size: 0.85rem;
             color: var(--light-text);
@@ -478,6 +551,17 @@
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
         }
 
+        .btn-danger {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #e04e4e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
         .btn-block {
             display: block;
             width: 100%;
@@ -506,11 +590,21 @@
             color: #cc0000;
         }
 
+        .alert-info {
+            background-color: rgba(0, 122, 204, 0.2);
+            color: var(--primary-color);
+        }
+
+        .alert-warning {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #ff9800;
+        }
+
         /* Footer */
         .footer {
-            background-color: #2c3e50;
+            background: #2c3e50;
             color: white;
-            padding: 3rem 0;
+            padding: 3rem 0 60px 0;
             margin-top: 3rem;
         }
 
@@ -554,13 +648,13 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.1);
             color: white;
             transition: var(--transition);
         }
 
         .social-link:hover {
-            background-color: var(--primary-color);
+            background: var(--primary-color);
             transform: translateY(-3px);
         }
 
@@ -573,13 +667,13 @@
         }
 
         .footer-heading::after {
-            content: "";
+            content: '';
             position: absolute;
             bottom: 0;
             left: 0;
             width: 40px;
             height: 2px;
-            background-color: var(--accent-color);
+            background: var(--accent-color);
         }
 
         .footer-links {
@@ -609,13 +703,33 @@
             font-size: 0.7rem;
         }
 
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer-contact-item i {
+            margin-top: 3px;
+            color: var(--accent-color);
+        }
+
+        /* Fixed Copyright */
         .copyright {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #2c3e50;
+            color: white;
             text-align: center;
-            padding-top: 2rem;
-            margin-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
             font-size: 0.85rem;
-            opacity: 0.7;
+            z-index: 1000;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         /* Responsive Design */
@@ -650,6 +764,10 @@
                 padding: 1rem;
             }
             
+            .nav-left, .nav-right {
+                display: none;
+            }
+            
             .logo {
                 position: static;
                 transform: none;
@@ -673,6 +791,33 @@
             .form-title {
                 font-size: 1.25rem;
             }
+            
+            .back-to-top {
+                bottom: 4rem;
+                right: 1rem;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .dark-mode-toggle {
+                bottom: 8rem;
+                right: 1rem;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .copyright {
+                padding: 0.75rem 0;
+                font-size: 0.8rem;
+            }
+            
+            body {
+                padding-bottom: 50px;
+            }
+            
+            .footer {
+                padding: 3rem 0 50px 0;
+            }
         }
 
         @media (max-width: 576px) {
@@ -684,8 +829,17 @@
                 grid-template-columns: 1fr;
             }
             
-            .form-container {
-                padding: 0;
+            .copyright {
+                padding: 0.6rem 0;
+                font-size: 0.75rem;
+            }
+            
+            body {
+                padding-bottom: 45px;
+            }
+            
+            .footer {
+                padding: 3rem 0 45px 0;
             }
         }
 
@@ -750,12 +904,12 @@
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-left menu">
-            <a href="index.html"><i class="fas fa-home"></i> Home Page</a>
+            <a href="index.jsp"><i class="fas fa-home"></i> Home</a>
             <a href="about-us.html"><i class="fas fa-info-circle"></i> About Us</a>
             <a href="articles.html"><i class="fas fa-newspaper"></i> Our Articles</a>
         </div>
         <div class="logo">
-            <i class="fas fa-graduation-cap"></i> Student Portal
+            <i class="fas fa-graduation-cap"></i> E LEARNING
         </div>
         <div class="nav-right menu">
             <a href="contact-us.html"><i class="fas fa-envelope"></i> Contact Us</a>
@@ -768,26 +922,11 @@
 
     <!-- Mobile Menu Overlay -->
     <div class="mobile-menu-overlay" id="mobileMenuOverlay">
-        <a href="index.html"><i class="fas fa-home"></i> Home Page</a>
+        <a href="index.jsp"><i class="fas fa-home"></i> Home</a>
         <a href="about-us.html"><i class="fas fa-info-circle"></i> About Us</a>
         <a href="articles.html"><i class="fas fa-newspaper"></i> Our Articles</a>
         <a href="contact-us.html"><i class="fas fa-envelope"></i> Contact Us</a>
         <a href="sitemap.html"><i class="fas fa-sitemap"></i> Site Map</a>
-    </div>
-
-    <!-- Secondary Navigation -->
-    <div class="secondary-nav" id="secondaryNav">
-        <nav class="horizontal-nav">
-            <a href="#" onclick="myPopup2()"><i class="fas fa-chalkboard-teacher"></i> Teacher List</a>
-            <a href="adminAddTeacher.jsp"><i class="fas fa-user-plus"></i> Add Teacher</a>
-            <a href="adminUpdateTeacher.jsp"><i class="fas fa-user-edit"></i> Update Teacher</a>
-            <a href="adminDeletTeacher.jsp"><i class="fas fa-user-minus"></i> Delete Teacher</a>
-            <a href="#" onclick="myPopup3()"><i class="fas fa-book"></i> Course List</a>
-            <a href="adminAddCourse.jsp"><i class="fas fa-plus-circle"></i> Add Course</a>
-            <a href="adminUpdateCourse.jsp"><i class="fas fa-edit"></i> Update Course</a>
-            <a href="adminDeletCourse.jsp"><i class="fas fa-trash-alt"></i> Delete Course</a>
-            <a href="AdminLogOut"><i class="fas fa-sign-out-alt"></i> Log Out</a>
-        </nav>
     </div>
 
     <!-- Main Content -->
@@ -803,12 +942,12 @@
                         </h3>
                         <ul class="student-zone-menu">
                             <li class="student-zone-item">
-                                <a href="#" onclick="myPopup4()" class="student-zone-link">
+                                <a href="adminApprvdStuList.jsp" class="student-zone-link">
                                     <i class="fas fa-check-circle"></i> Approved Students
                                 </a>
                             </li>
                             <li class="student-zone-item">
-                                <a href="#" onclick="myPopup5()" class="student-zone-link">
+                                <a href="adminNtApprvdStuList.jsp" class="student-zone-link">
                                     <i class="fas fa-times-circle"></i> Not Approved
                                 </a>
                             </li>
@@ -856,7 +995,7 @@
                         </h4>
                         <ul class="sidebar-menu">
                             <li class="sidebar-item">
-                                <a href="#" onclick="myPopup3()" class="sidebar-link">
+                                <a href="adminCourseList.jsp" class="sidebar-link">
                                     <i class="fas fa-list-ul"></i> Course List
                                 </a>
                             </li>
@@ -885,18 +1024,23 @@
                         <i class="fas fa-user-shield"></i> Welcome, <%=name%>!
                     </h1>
                     
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> Warning: Deleting a course is permanent and cannot be undone.
+                    </div>
+                    
                     <div class="form-container">
                         <form action="#" method="post">
                             <h2 class="form-title">Delete Course</h2>
                             
                             <div class="form-group">
                                 <label for="ccode" class="form-label">Enter Course Code</label>
-                                <input type="text" name="ccode" id="ccode" class="form-control" placeholder="Enter course code">
+                                <input type="text" name="ccode" id="ccode" class="form-control" placeholder="Enter course code" required>
+                                <div class="form-note">Enter the exact course code to delete</div>
                             </div>
                             
                             <div class="form-group text-center">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-search"></i> Delete Course
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-trash-alt"></i> Delete Course
                                 </button>
                             </div>
                         </form>
@@ -904,18 +1048,28 @@
                         <%
                             try {
                                 String ccode = request.getParameter("ccode");
-                                if (ccode != null) {
+                                if (ccode != null && !ccode.trim().isEmpty()) {
                                     DbConnection db = new DbConnection();
-                                    db.pstmt = db.con.prepareStatement("delete from course_mstr where c_code = '" + ccode + "'");
-                                    int j = db.pstmt.executeUpdate();
-                                    if (j > 0) {
+                                    // First check if course exists
+                                    db.rst = db.stmt.executeQuery("SELECT c_name FROM course_mstr where c_code='"+ccode+"'");
+                                    if (db.rst.next()) {
+                                        String courseName = db.rst.getString(1);
+                                        // Delete the course
+                                        db.pstmt = db.con.prepareStatement("delete from course_mstr where c_code = '" + ccode + "'");
+                                        int j = db.pstmt.executeUpdate();
+                                        if (j > 0) {
                         %>
                         <div class="alert alert-success mt-3">
-                            <i class="fas fa-check-circle"></i> Course Deleted Successfully!
+                            <i class="fas fa-check-circle"></i> Course "<%= courseName %>" (Code: <%= ccode %>) deleted successfully!
                         </div>
                         <%      } else { %>
                         <div class="alert alert-error mt-3">
-                            <i class="fas fa-exclamation-circle"></i> Invalid Course Code
+                            <i class="fas fa-exclamation-circle"></i> Failed to delete course. Please try again.
+                        </div>
+                        <%  }
+                                    } else { %>
+                        <div class="alert alert-error mt-3">
+                            <i class="fas fa-exclamation-circle"></i> Course with code "<%= ccode %>" not found.
                         </div>
                         <%  }
                                 }
@@ -978,7 +1132,7 @@
                 <h4 class="footer-heading">Contact</h4>
                 <div class="footer-contact-item">
                     <i class="fas fa-phone"></i>
-                    <span>24/7 Support: 8.800.146.56.7</span>
+                    <span>24/7 Support: 6306289***</span>
                 </div>
                 <div class="footer-contact-item">
                     <i class="fas fa-envelope"></i>
@@ -986,17 +1140,31 @@
                 </div>
                 <div class="footer-contact-item">
                     <i class="fas fa-map-marker-alt"></i>
-                    <span>123 Campus Drive, University City</span>
+                    <span>Sitapur, Uttar Pradesh, India</span>
                 </div>
             </div>
         </div>
-        <div class="copyright" id="copyright">
-            &copy; Student Portal. All rights reserved. 
-            <span id="copyrightYear"></span>
-        </div>
     </footer>
 
+    <!-- Fixed Copyright -->
+    <div class="copyright">
+        &copy; <span id="currentYear"></span> E LEARNING. All rights reserved.
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </button>
+
     <script>
+        // Set current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
         // Mobile menu toggle
         document.getElementById('mobileMenuBtn').addEventListener('click', function() {
             document.getElementById('mobileMenuOverlay').classList.toggle('active');
@@ -1022,8 +1190,18 @@
             }
         });
         
-        // Set copyright year
-        document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.dark-mode-toggle i');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+        }
         
         // Form validation functions from original code
         function myPopup2() {
@@ -1045,6 +1223,16 @@
             window.open("./adminNtApprvdStuList.jsp", "myWindow",
                 "status=0,height=300,width=340,resizable=1,scrollbars=1,location=no");
         }
+        
+        // Delete confirmation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const ccode = document.getElementById('ccode').value;
+            if (ccode.trim() !== '') {
+                if (!confirm(`Are you sure you want to delete course with code: ${ccode}?\n\nThis action cannot be undone.`)) {
+                    e.preventDefault();
+                }
+            }
+        });
     </script>
 </body>
 </html>

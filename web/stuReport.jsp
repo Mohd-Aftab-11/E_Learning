@@ -355,7 +355,7 @@
                     int marks = 0;
                     double percent = 0.0;
                     DbConnection db = new DbConnection();
-                    db.rst = db.stmt.executeQuery("SELECT test.test_date, test.totalquestno, stu_mstr.College, stu_mstr.sname, stu_mstr.f_name, stu_mstr.course FROM eclass.test INNER JOIN eclass.stu_mstr ON (test.enrol_no = stu_mstr.enrol_no) WHERE (stu_mstr.enrol_no ='" + enroll + "');");
+                    db.rst = db.stmt.executeQuery("SELECT test.test_date, test.totalquestno, stu_mstr.College, stu_mstr.sname, stu_mstr.f_name, stu_mstr.course FROM eclasss.test INNER JOIN eclasss.stu_mstr ON (test.enrol_no = stu_mstr.enrol_no) WHERE (stu_mstr.enrol_no ='" + enroll + "');");
                     if (db.rst.next()) {
                         marks = db.rst.getInt(2) * 2;
                         percent = (marks * 100) / 20;

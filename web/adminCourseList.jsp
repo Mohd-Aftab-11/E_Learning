@@ -47,6 +47,7 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             line-height: 1.6;
+            padding-bottom: 50px; /* Space for fixed copyright */
         }
 
         /* Header Styles */
@@ -119,10 +120,86 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
         }
 
         .logo i {
             color: var(--primary-color);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 4rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1);
+            background: var(--secondary-color);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 8rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            background: var(--secondary-color);
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            --primary-color: #4da6ff;
+            --secondary-color: #3d8bda;
+            --accent-color: #ff7b7b;
+            --text-color: #f0f0f0;
+            --light-text: #b0b0b0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .copyright {
+            background: rgba(0, 0, 0, 0.95);
+        }
+
+        body.dark-mode .secondary-nav {
+            background-color: var(--primary-color);
         }
 
         /* Dropdown Menu */
@@ -229,7 +306,7 @@
             text-align: center;
         }
 
-        /* Secondary Navigation */
+        /* Secondary Navigation - Updated for all screen sizes */
         .secondary-nav {
             position: fixed;
             top: 70px;
@@ -276,6 +353,21 @@
             transform: translateY(-2px);
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
             border-color: var(--primary-color);
+        }
+        
+        @media (max-width: 992px) {
+            .secondary-nav {
+                top: 60px;
+            }
+            
+            .horizontal-nav {
+                gap: 6px;
+            }
+            
+            .horizontal-nav a {
+                padding: 5px 10px;
+                font-size: 0.8rem;
+            }
         }
 
         /* Main Content */
@@ -352,9 +444,9 @@
 
         /* Footer */
         .footer {
-            background-color: #2c3e50;
+            background: #2c3e50;
             color: white;
-            padding: 3rem 0;
+            padding: 3rem 0 60px 0;
             margin-top: 3rem;
         }
 
@@ -398,13 +490,13 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.1);
             color: white;
             transition: var(--transition);
         }
 
         .social-link:hover {
-            background-color: var(--primary-color);
+            background: var(--primary-color);
             transform: translateY(-3px);
         }
 
@@ -417,13 +509,13 @@
         }
 
         .footer-heading::after {
-            content: "";
+            content: '';
             position: absolute;
             bottom: 0;
             left: 0;
             width: 40px;
             height: 2px;
-            background-color: var(--accent-color);
+            background: var(--accent-color);
         }
 
         .footer-links {
@@ -467,13 +559,19 @@
             color: var(--accent-color);
         }
 
+        /* Fixed Copyright */
         .copyright {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #2c3e50;
+            color: white;
             text-align: center;
-            padding-top: 2rem;
-            margin-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
             font-size: 0.85rem;
-            opacity: 0.7;
+            z-index: 1000;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         /* Responsive Design */
@@ -500,6 +598,9 @@
 
             .logo {
                 font-size: 1.25rem;
+                position: static;
+                transform: none;
+                margin: 0 auto;
             }
 
             .container {
@@ -517,6 +618,14 @@
             
             .horizontal-nav {
                 padding: 0 20px;
+            }
+            
+            .secondary-nav {
+                top: 60px;
+            }
+            
+            .main-content {
+                margin-top: 110px;
             }
         }
 
@@ -547,6 +656,33 @@
                 padding: 0 10px;
                 gap: 5px;
             }
+            
+            .back-to-top {
+                bottom: 4rem;
+                right: 1rem;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .dark-mode-toggle {
+                bottom: 8rem;
+                right: 1rem;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .copyright {
+                padding: 0.75rem 0;
+                font-size: 0.8rem;
+            }
+            
+            body {
+                padding-bottom: 50px;
+            }
+            
+            .footer {
+                padding: 3rem 0 50px 0;
+            }
         }
 
         @media (max-width: 576px) {
@@ -566,12 +702,12 @@
             }
             
             .footer {
-                padding: 2rem 0;
+                padding: 2rem 0 45px 0;
             }
             
             .copyright {
-                padding-top: 1.5rem;
-                margin-top: 1.5rem;
+                padding: 0.6rem 0;
+                font-size: 0.75rem;
             }
             
             .table-header {
@@ -586,6 +722,10 @@
             .horizontal-nav a {
                 font-size: 0.75rem;
                 padding: 4px 8px;
+            }
+            
+            body {
+                padding-bottom: 45px;
             }
         }
 
@@ -677,12 +817,12 @@
     <!-- Main Navigation -->
     <nav class="navbar" id="navbar">
         <div class="menu">
-            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="index.jsp"><i class="fas fa-home"></i> Home</a>
             <a href="about-us.html"><i class="fas fa-info-circle"></i> About Us</a>
             <a href="articles.html"><i class="fas fa-newspaper"></i> Our Articles</a>
         </div>
         <div class="logo">
-            <i class="fas fa-graduation-cap"></i> Student Portal
+            <i class="fas fa-graduation-cap"></i> E LEARNING
         </div>
         <div class="right-menu">
             <a href="contact-us.html"><i class="fas fa-envelope"></i> Contact Us</a>
@@ -696,21 +836,21 @@
     <!-- Secondary Navigation -->
     <div class="secondary-nav" id="secondaryNav">
         <nav class="horizontal-nav">
-            <a href="#" onclick="myPopup2()"><i class="fas fa-chalkboard-teacher"></i> Teacher List</a>
-            <a href="adminAddTeacher.jsp"><i class="fas fa-user-plus"></i> Add Teacher</a>
-            <a href="adminUpdateTeacher.jsp"><i class="fas fa-user-edit"></i> Update Teacher</a>
-            <a href="adminDeletTeacher.jsp"><i class="fas fa-user-minus"></i> Delete Teacher</a>
-            <a href="#" onclick="myPopup3()"><i class="fas fa-book"></i> Course List</a>
-            <a href="adminAddCourse.jsp"><i class="fas fa-plus-circle"></i> Add Course</a>
-            <a href="adminUpdateCourse.jsp"><i class="fas fa-edit"></i> Update Course</a>
-            <a href="adminDeletCourse.jsp"><i class="fas fa-trash-alt"></i> Delete Course</a>
-            <a href="AdminLogOut"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+            <a href="AdminTeacherList.jsp"> Teacher List</a>
+            <a href="adminAddTeacher.jsp"> Add Teacher</a>
+            <a href="adminUpdateTeacher.jsp"> Update Teacher</a>
+            <a href="adminDeletTeacher.jsp"> Delete Teacher</a>
+            <a href="adminCourseList.jsp"> Course List</a>
+            <a href="adminAddCourse.jsp"> Add Course</a>
+            <a href="adminUpdateCourse.jsp"> Update Course</a>
+            <a href="adminDeletCourse.jsp"> Delete Course</a>
+            <a href="AdminLogOut"> Log Out</a>
         </nav>
     </div>
 
     <!-- Mobile Navigation -->
     <div class="mobile-nav" id="mobileNav">
-        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="index.jsp"><i class="fas fa-home"></i> Home</a>
         <a href="about-us.html"><i class="fas fa-info-circle"></i> About Us</a>
         <a href="articles.html"><i class="fas fa-newspaper"></i> Our Articles</a>
         <a href="contact-us.html"><i class="fas fa-envelope"></i> Contact Us</a>
@@ -720,9 +860,6 @@
     <main class="main-content">
         <div class="container">
             <div class="table-container animate-fadeIn">
-                <div class="table-header">
-                    <i class="fas fa-book"></i> Course List
-                </div>
                 <div class="table-scroll-container">
                     <table class="data-table">
                         <thead>
@@ -762,6 +899,7 @@
         </div>
     </main>
 
+    <!-- Footer -->
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-col">
@@ -807,14 +945,43 @@
                     </li>
                 </ul>
             </div>
-        </div>
-        <div class="copyright">
-            &copy; Student Portal. All rights reserved. 
-            <script>document.write(new Date().getFullYear())</script>
+            <div class="footer-col">
+                <h4 class="footer-heading">Contact</h4>
+                <div class="footer-contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>24/7 Support: 6306289***</span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>ma.aftab2003@gmail.com</span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Sitapur, Uttar Pradesh, India</span>
+                </div>
+            </div>
         </div>
     </footer>
 
+    <!-- Fixed Copyright -->
+    <div class="copyright">
+        &copy; <span id="currentYear"></span> E LEARNING. All rights reserved.
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </button>
+
     <script>
+        // Set current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
         // Mobile menu toggle
         document.getElementById('mobileMenuBtn').addEventListener('click', function() {
             document.getElementById('mobileNav').classList.toggle('active');
@@ -826,22 +993,24 @@
             const secondaryNav = document.getElementById('secondaryNav');
             if (window.scrollY > 50) {
                 navbar.classList.add('scrolled');
-                secondaryNav.classList.add('scrolled');
+                if (secondaryNav) secondaryNav.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
-                secondaryNav.classList.remove('scrolled');
+                if (secondaryNav) secondaryNav.classList.remove('scrolled');
             }
         });
         
-        // Original popup functions
-        function myPopup2() {
-            window.open("./AdminTeacherList.jsp", "myWindow",
-                "status=0,height=300,width=340,resizable=1,scrollbars=1,location=no");
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        
-        function myPopup3() {
-            window.open("./adminCourseList.jsp", "myWindow",
-                "status=0,height=300,width=340,resizable=1,scrollbars=1,location=no");
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.dark-mode-toggle i');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
         }
         
         // Simulate loading

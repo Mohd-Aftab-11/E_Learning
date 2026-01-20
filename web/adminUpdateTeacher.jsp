@@ -45,6 +45,7 @@
                 background-color: var(--bg-color);
                 color: var(--text-color);
                 line-height: 1.6;
+                padding-bottom: 50px; /* Space for fixed copyright */
             }
 
             /* Header Styles */
@@ -230,7 +231,7 @@
 
             /* Main Content */
             .main-content {
-                margin-top: 120px;
+                margin-top: 70px;
                 min-height: calc(100vh - 120px);
                 padding: 2rem 0;
             }
@@ -239,6 +240,83 @@
                 max-width: 1400px;
                 margin: 0 auto;
                 padding: 0 2rem;
+            }
+
+            /* Back to Top Button */
+            .back-to-top {
+                position: fixed;
+                bottom: 4rem;
+                right: 2rem;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background: var(--primary-color);
+                color: white;
+                border: none;
+                cursor: pointer;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+                z-index: 100;
+                transition: var(--transition);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+            }
+
+            .back-to-top:hover {
+                transform: scale(1.1);
+                background: var(--secondary-color);
+            }
+
+            /* Dark Mode Toggle */
+            .dark-mode-toggle {
+                position: fixed;
+                bottom: 8rem;
+                right: 2rem;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background: var(--primary-color);
+                color: white;
+                border: none;
+                cursor: pointer;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+                z-index: 100;
+                transition: var(--transition);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+            }
+
+            .dark-mode-toggle:hover {
+                transform: scale(1.1);
+                background: var(--secondary-color);
+            }
+
+            /* Dark Mode */
+            body.dark-mode {
+                --primary-color: #4da6ff;
+                --secondary-color: #3d8bda;
+                --accent-color: #ff7b7b;
+                --text-color: #f0f0f0;
+                --light-text: #b0b0b0;
+                --bg-color: #1a1a1a;
+                --card-bg: #2d2d2d;
+                --border-color: #444;
+                --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            }
+
+            body.dark-mode .copyright {
+                background: rgba(0, 0, 0, 0.95);
+            }
+
+            body.dark-mode .secondary-nav {
+                background-color: var(--primary-color);
+            }
+
+            body.dark-mode .student-zone-card {
+                background-color: var(--primary-color);
             }
 
             /* Dashboard Layout */
@@ -255,7 +333,7 @@
                 box-shadow: var(--shadow);
                 padding: 1.5rem;
                 position: sticky;
-                top: 120px;
+                top: 70px;
                 height: calc(100vh - 140px);
                 overflow-y: auto;
             }
@@ -497,7 +575,146 @@
                 color: var(--primary-color);
             }
 
+            /* Footer */
+            .footer {
+                background: #2c3e50;
+                color: white;
+                padding: 3rem 0 60px 0;
+                margin-top: 3rem;
+            }
+
+            .footer-container {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 0 2rem;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 2rem;
+            }
+
+            .footer-logo {
+                font-size: 1.5rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .footer-logo i {
+                color: var(--accent-color);
+            }
+
+            .footer-about {
+                font-size: 0.9rem;
+                opacity: 0.8;
+                margin-bottom: 1.5rem;
+            }
+
+            .social-links {
+                display: flex;
+                gap: 1rem;
+            }
+
+            .social-link {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.1);
+                color: white;
+                transition: var(--transition);
+            }
+
+            .social-link:hover {
+                background: var(--primary-color);
+                transform: translateY(-3px);
+            }
+
+            .footer-heading {
+                font-size: 1.1rem;
+                font-weight: 600;
+                margin-bottom: 1.5rem;
+                position: relative;
+                padding-bottom: 0.5rem;
+            }
+
+            .footer-heading::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 40px;
+                height: 2px;
+                background: var(--accent-color);
+            }
+
+            .footer-links {
+                list-style: none;
+            }
+
+            .footer-link-item {
+                margin-bottom: 0.75rem;
+            }
+
+            .footer-link {
+                color: rgba(255, 255, 255, 0.8);
+                text-decoration: none;
+                transition: var(--transition);
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .footer-link:hover {
+                color: white;
+                padding-left: 5px;
+            }
+
+            .footer-link i {
+                font-size: 0.7rem;
+            }
+
+            .footer-contact-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.75rem;
+                margin-bottom: 1rem;
+                font-size: 0.9rem;
+                opacity: 0.8;
+            }
+
+            .footer-contact-item i {
+                margin-top: 3px;
+                color: var(--accent-color);
+            }
+
+            /* Fixed Copyright */
+            .copyright {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: #2c3e50;
+                color: white;
+                text-align: center;
+                padding: 1rem 0;
+                font-size: 0.85rem;
+                z-index: 1000;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
             /* Responsive Design */
+            @media (max-width: 1200px) {
+                .dashboard-layout {
+                    grid-template-columns: 240px 1fr;
+                    gap: 1.5rem;
+                }
+            }
+
             @media (max-width: 992px) {
                 .dashboard-layout {
                     grid-template-columns: 1fr;
@@ -522,6 +739,10 @@
                     padding: 1rem;
                 }
 
+                .nav-left, .nav-right {
+                    display: none;
+                }
+
                 .logo {
                     position: static;
                     transform: none;
@@ -544,6 +765,56 @@
 
                 .form-title {
                     font-size: 1.25rem;
+                }
+
+                .back-to-top {
+                    bottom: 4rem;
+                    right: 1rem;
+                    width: 45px;
+                    height: 45px;
+                }
+                
+                .dark-mode-toggle {
+                    bottom: 8rem;
+                    right: 1rem;
+                    width: 45px;
+                    height: 45px;
+                }
+                
+                .copyright {
+                    padding: 0.75rem 0;
+                    font-size: 0.8rem;
+                }
+                
+                body {
+                    padding-bottom: 50px;
+                }
+                
+                .footer {
+                    padding: 3rem 0 50px 0;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .main-content {
+                    padding: 1rem 0;
+                }
+                
+                .footer-container {
+                    grid-template-columns: 1fr;
+                }
+                
+                .copyright {
+                    padding: 0.6rem 0;
+                    font-size: 0.75rem;
+                }
+                
+                body {
+                    padding-bottom: 45px;
+                }
+                
+                .footer {
+                    padding: 3rem 0 45px 0;
                 }
             }
         </style>
@@ -669,12 +940,12 @@
         <!-- Navigation -->
         <nav class="navbar" id="navbar">
             <div class="nav-left menu">
-                <a href="index.html"><i class="fas fa-home"></i> Home Page</a>
+                <a href="index.jsp"><i class="fas fa-home"></i> Home</a>
                 <a href="about-us.html"><i class="fas fa-info-circle"></i> About Us</a>
                 <a href="articles.html"><i class="fas fa-newspaper"></i> Our Articles</a>
             </div>
             <div class="logo">
-                <i class="fas fa-graduation-cap"></i> Student Portal
+                <i class="fas fa-graduation-cap"></i> E LEARNING
             </div>
             <div class="nav-right menu">
                 <a href="contact-us.html"><i class="fas fa-envelope"></i> Contact Us</a>
@@ -687,26 +958,11 @@
 
         <!-- Mobile Menu Overlay -->
         <div class="mobile-menu-overlay" id="mobileMenuOverlay">
-            <a href="index.html"><i class="fas fa-home"></i> Home Page</a>
+            <a href="index.jsp"><i class="fas fa-home"></i> Home</a>
             <a href="about-us.html"><i class="fas fa-info-circle"></i> About Us</a>
             <a href="articles.html"><i class="fas fa-newspaper"></i> Our Articles</a>
             <a href="contact-us.html"><i class="fas fa-envelope"></i> Contact Us</a>
             <a href="sitemap.html"><i class="fas fa-sitemap"></i> Site Map</a>
-        </div>
-
-        <!-- Secondary Navigation -->
-        <div class="secondary-nav" id="secondaryNav">
-            <nav class="horizontal-nav">
-                <a href="#" onclick="myPopup2()"><i class="fas fa-chalkboard-teacher"></i> Teacher List</a>
-                <a href="adminAddTeacher.jsp"><i class="fas fa-user-plus"></i> Add Teacher</a>
-                <a href="adminUpdateTeacher.jsp" class="active"><i class="fas fa-user-edit"></i> Update Teacher</a>
-                <a href="adminDeletTeacher.jsp"><i class="fas fa-user-minus"></i> Delete Teacher</a>
-                <a href="#" onclick="myPopup3()"><i class="fas fa-book"></i> Course List</a>
-                <a href="adminAddCourse.jsp"><i class="fas fa-plus-circle"></i> Add Course</a>
-                <a href="adminUpdateCourse.jsp"><i class="fas fa-edit"></i> Update Course</a>
-                <a href="adminDeletCourse.jsp"><i class="fas fa-trash-alt"></i> Delete Course</a>
-                <a href="AdminLogOut"><i class="fas fa-sign-out-alt"></i> Log Out</a>
-            </nav>
         </div>
 
         <!-- Main Content -->
@@ -722,12 +978,12 @@
                             </h3>
                             <ul class="student-zone-menu">
                                 <li class="student-zone-item">
-                                    <a href="#" onclick="myPopup4()" class="student-zone-link">
+                                    <a href="adminApprvdStuList.jsp" class="student-zone-link">
                                         <i class="fas fa-check-circle"></i> Approved Students
                                     </a>
                                 </li>
                                 <li class="student-zone-item">
-                                    <a href="#" onclick="myPopup5()" class="student-zone-link">
+                                    <a href="adminNtApprvdStuList.jsp" class="student-zone-link">
                                         <i class="fas fa-times-circle"></i> Not Approved
                                     </a>
                                 </li>
@@ -742,11 +998,11 @@
                         <!-- Categories Menu -->
                         <div class="sidebar-section">
                             <h4 class="sidebar-title">
-                                <i class="fas fa-list"></i> Categories
+                                <i class="fas fa-list"></i> Teacher Management
                             </h4>
                             <ul class="sidebar-menu">
                                 <li class="sidebar-item">
-                                    <a href="#" onclick="myPopup2()" class="sidebar-link">
+                                    <a href="AdminTeacherList.jsp" class="sidebar-link">
                                         <i class="fas fa-chalkboard-teacher"></i> Teacher List
                                     </a>
                                 </li>
@@ -775,7 +1031,7 @@
                             </h4>
                             <ul class="sidebar-menu">
                                 <li class="sidebar-item">
-                                    <a href="#" onclick="myPopup3()" class="sidebar-link">
+                                    <a href="adminCourseList.jsp" class="sidebar-link">
                                         <i class="fas fa-list-ul"></i> Course List
                                     </a>
                                 </li>
@@ -902,19 +1158,88 @@
         </main>
 
         <!-- Footer -->
-        <footer>
-            <div class="container">
-                <div class="inside">
-                    <div class="wrapper">
-                        <div class="fleft">24/7 Customer Service <span>8.800.146.56.7</span></div>
-                        <div class="aligncenter"><a rel="nofollow" href="" class="new_window">Website template</a> designed by chandan.tripathi41@gmail.com<br>
-                            <a href="http://www.templates.com/product/3d-models/" class="new_window">3D Models</a> provided by chandan.tripathi41@gmail.com</div>
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i> Student Portal
+                    </div>
+                    <p class="footer-about">
+                        The official student portal providing access to academic resources, 
+                        course information, and campus services.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link-item">
+                            <a href="#" class="footer-link"><i class="fas fa-chevron-right"></i> Academic Calendar</a>
+                        </li>
+                        <li class="footer-link-item">
+                            <a href="#" class="footer-link"><i class="fas fa-chevron-right"></i> Course Catalog</a>
+                        </li>
+                        <li class="footer-link-item">
+                            <a href="#" class="footer-link"><i class="fas fa-chevron-right"></i> Student Handbook</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Resources</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link-item">
+                            <a href="#" class="footer-link"><i class="fas fa-chevron-right"></i> Library</a>
+                        </li>
+                        <li class="footer-link-item">
+                            <a href="#" class="footer-link"><i class="fas fa-chevron-right"></i> E-Learning</a>
+                        </li>
+                        <li class="footer-link-item">
+                            <a href="#" class="footer-link"><i class="fas fa-chevron-right"></i> Research Portal</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact</h4>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>24/7 Support: 6306289***</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>ma.aftab2003@gmail.com</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Sitapur, Uttar Pradesh, India</span>
                     </div>
                 </div>
             </div>
         </footer>
 
+        <!-- Fixed Copyright -->
+        <div class="copyright">
+            &copy; <span id="currentYear"></span> E LEARNING. All rights reserved.
+        </div>
+
+        <!-- Back to Top Button -->
+        <button class="back-to-top" onclick="scrollToTop()">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()">
+            <i class="fas fa-moon"></i>
+        </button>
+
         <script>
+            // Set current year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
             // Mobile menu toggle
             document.getElementById('mobileMenuBtn').addEventListener('click', function() {
                 document.getElementById('mobileMenuOverlay').classList.toggle('active');
@@ -930,15 +1255,28 @@
             // Navbar scroll effect
             window.addEventListener('scroll', function() {
                 const navbar = document.getElementById('navbar');
-                const secondaryNav = document.getElementById('secondaryNav");
+                const secondaryNav = document.getElementById('secondaryNav');
                 if (window.scrollY > 50) {
                     navbar.classList.add('scrolled');
-                    secondaryNav.classList.add('scrolled');
+                    if (secondaryNav) secondaryNav.classList.add('scrolled');
                 } else {
                     navbar.classList.remove('scrolled');
-                    secondaryNav.classList.remove('scrolled');
+                    if (secondaryNav) secondaryNav.classList.remove('scrolled');
                 }
             });
+            
+            // Scroll to top
+            function scrollToTop() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Toggle dark mode
+            function toggleDarkMode() {
+                document.body.classList.toggle('dark-mode');
+                const icon = document.querySelector('.dark-mode-toggle i');
+                icon.classList.toggle('fa-moon');
+                icon.classList.toggle('fa-sun');
+            }
         </script>
     </body>
 </html>

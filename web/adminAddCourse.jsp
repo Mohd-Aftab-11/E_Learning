@@ -15,39 +15,40 @@
     }
 %>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Teacher | Admin Dashboard</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <style>
-        :root {
-            --primary-color: #007acc;
-            --secondary-color: #005a8c;
-            --accent-color: #ff6b6b;
-            --text-color: #333;
-            --light-text: #666;
-            --bg-color: #f9f9f9;
-            --card-bg: #fff;
-            --border-color: #e0e0e0;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Course | Admin Dashboard</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <style>
+            :root {
+                --primary-color: #007acc;
+                --secondary-color: #005a8c;
+                --accent-color: #ff6b6b;
+                --text-color: #333;
+                --light-text: #666;
+                --bg-color: #f9f9f9;
+                --card-bg: #fff;
+                --border-color: #e0e0e0;
+                --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
 
-        body {
-            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-        }
+            body {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                background-color: var(--bg-color);
+                color: var(--text-color);
+                line-height: 1.6;
+                padding-bottom: 50px; /* Space for fixed copyright */
+            }
 
-        /* Header Styles */
+            /* Header Styles */
             .navbar {
                 position: fixed;
                 top: 0;
@@ -228,521 +229,663 @@
                 margin-right: 5px;
             }
 
-        /* Main Content */
-        .main-content {
-            margin-top: 120px;
-            min-height: calc(100vh - 120px);
-            padding: 2rem 0;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Dashboard Layout */
-        .dashboard-layout {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 2rem;
-        }
-
-        /* Sidebar */
-        .sidebar {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            padding: 1.5rem;
-            position: sticky;
-            top: 120px;
-            height: calc(100vh - 140px);
-            overflow-y: auto;
-        }
-
-        .sidebar-section {
-            margin-bottom: 2rem;
-        }
-
-        .sidebar-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .sidebar-title i {
-            width: 20px;
-            text-align: center;
-        }
-
-        .sidebar-menu {
-            list-style: none;
-        }
-
-        .sidebar-item {
-            margin-bottom: 0.5rem;
-        }
-
-        .sidebar-link {
-            display: flex;
-            align-items: center;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            color: var(--text-color);
-            text-decoration: none;
-            transition: var(--transition);
-            gap: 0.75rem;
-        }
-
-        .sidebar-link i {
-            width: 20px;
-            text-align: center;
-            color: var(--light-text);
-        }
-
-        .sidebar-link:hover {
-            background-color: rgba(0, 122, 204, 0.1);
-            color: var(--primary-color);
-        }
-
-        .sidebar-link:hover i {
-            color: var(--primary-color);
-        }
-
-        .sidebar-link.active {
-            background-color: var(--primary-color);
-            color: white;
-        }
-
-        .sidebar-link.active i {
-            color: white;
-        }
-
-        /* Student Zone Card */
-        .student-zone-card {
-            background-color: var(--primary-color);
-            border-radius: 12px;
-            padding: 1.5rem;
-            color: white;
-            margin-bottom: 2rem;
-        }
-
-        .student-zone-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .student-zone-menu {
-            list-style: none;
-        }
-
-        .student-zone-item {
-            margin-bottom: 0.5rem;
-        }
-
-        .student-zone-link {
-            display: flex;
-            align-items: center;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            color: white;
-            text-decoration: none;
-            transition: var(--transition);
-            gap: 0.75rem;
-            background-color: rgba(255,255,255,0.15);
-        }
-
-        .student-zone-link:hover {
-            background-color: rgba(255,255,255,0.3);
-        }
-
-        /* Main Content Area */
-        .content-area {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            padding: 2rem;
-        }
-
-        .welcome-message {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .welcome-message i {
-            color: var(--accent-color);
-        }
-
-        /* Form Styles */
-        .form-container {
-            max-width: 100%;
-        }
-
-        .form-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            text-align: center;
-            position: relative;
-            padding-bottom: 0.75rem;
-        }
-
-        .form-title::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
-            background-color: var(--accent-color);
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            color: var(--text-color);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: var(--transition);
-            background-color: var(--bg-color);
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.2);
-        }
-
-        textarea.form-control {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .form-note {
-            font-size: 0.85rem;
-            color: var(--light-text);
-            margin-top: 0.5rem;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            text-decoration: none;
-            border: none;
-            gap: 0.5rem;
-        }
-
-        .btn-primary {
-            background-color: var(--primary-color);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--secondary-color);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .btn-block {
-            display: block;
-            width: 100%;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        /* Alert Messages */
-        .alert {
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        .alert-success {
-            background-color: rgba(102, 204, 51, 0.2);
-            color: #339900;
-        }
-
-        .alert-error {
-            background-color: rgba(255, 0, 0, 0.2);
-            color: #cc0000;
-        }
-
-        /* Footer */
-        .footer {
-            background-color: #2c3e50;
-            color: white;
-            padding: 3rem 0;
-            margin-top: 3rem;
-        }
-
-        .footer-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-        }
-
-        .footer-logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .footer-logo i {
-            color: var(--accent-color);
-        }
-
-        .footer-about {
-            font-size: 0.9rem;
-            opacity: 0.8;
-            margin-bottom: 1.5rem;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: white;
-            transition: var(--transition);
-        }
-
-        .social-link:hover {
-            background-color: var(--primary-color);
-            transform: translateY(-3px);
-        }
-
-        .footer-heading {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-bottom: 0.5rem;
-        }
-
-        .footer-heading::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background-color: var(--accent-color);
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-link-item {
-            margin-bottom: 0.75rem;
-        }
-
-        .footer-link {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            transition: var(--transition);
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .footer-link:hover {
-            color: white;
-            padding-left: 5px;
-        }
-
-        .footer-link i {
-            font-size: 0.7rem;
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            margin-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.85rem;
-            opacity: 0.7;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1200px) {
-            .dashboard-layout {
-                grid-template-columns: 240px 1fr;
-                gap: 1.5rem;
-            }
-        }
-
-        @media (max-width: 992px) {
-            .dashboard-layout {
-                grid-template-columns: 1fr;
-            }
-            
-            .sidebar {
-                position: static;
-                height: auto;
-            }
-            
-            .secondary-nav {
-                top: 60px;
-            }
-            
+            /* Main Content */
             .main-content {
-                margin-top: 110px;
+                margin-top: 70px;
+                min-height: calc(100vh - 120px);
+                padding: 2rem 0;
             }
-        }
 
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 1rem;
-            }
-            
-            .logo {
-                position: static;
-                transform: none;
-                margin: 0 auto;
-            }
-            
-            .mobile-menu-btn {
-                display: block;
-                position: absolute;
-                right: 1rem;
-            }
-            
             .container {
-                padding: 0 1rem;
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 0 2rem;
             }
-            
-            .content-area {
+
+            /* Dashboard Layout */
+            .dashboard-layout {
+                display: grid;
+                grid-template-columns: 280px 1fr;
+                gap: 2rem;
+            }
+
+            /* Sidebar */
+            .sidebar {
+                background-color: var(--card-bg);
+                border-radius: 12px;
+                box-shadow: var(--shadow);
                 padding: 1.5rem;
+                position: sticky;
+                top: 70px;
+                height: calc(100vh - 140px);
+                overflow-y: auto;
             }
-            
-            .form-title {
+
+            .sidebar-section {
+                margin-bottom: 2rem;
+            }
+
+            .sidebar-title {
+                font-size: 1.1rem;
+                font-weight: 700;
+                color: var(--primary-color);
+                margin-bottom: 1rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 1px solid var(--border-color);
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            .sidebar-title i {
+                width: 20px;
+                text-align: center;
+            }
+
+            .sidebar-menu {
+                list-style: none;
+            }
+
+            .sidebar-item {
+                margin-bottom: 0.5rem;
+            }
+
+            .sidebar-link {
+                display: flex;
+                align-items: center;
+                padding: 0.75rem 1rem;
+                border-radius: 8px;
+                color: var(--text-color);
+                text-decoration: none;
+                transition: var(--transition);
+                gap: 0.75rem;
+            }
+
+            .sidebar-link i {
+                width: 20px;
+                text-align: center;
+                color: var(--light-text);
+            }
+
+            .sidebar-link:hover {
+                background-color: rgba(0, 122, 204, 0.1);
+                color: var(--primary-color);
+            }
+
+            .sidebar-link:hover i {
+                color: var(--primary-color);
+            }
+
+            .sidebar-link.active {
+                background-color: var(--primary-color);
+                color: white;
+            }
+
+            .sidebar-link.active i {
+                color: white;
+            }
+
+            /* Student Zone Card */
+            .student-zone-card {
+                background-color : var(--primary-color);
+                border-radius: 12px;
+                padding: 1.5rem;
+                color: white;
+                margin-bottom: 2rem;
+            }
+
+            .student-zone-title {
                 font-size: 1.25rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
             }
-        }
 
-        @media (max-width: 576px) {
-            .main-content {
-                padding: 1rem 0;
+            .student-zone-menu {
+                list-style: none;
             }
-            
-            .footer-container {
-                grid-template-columns: 1fr;
+
+            .student-zone-item {
+                margin-bottom: 0.5rem;
             }
-            
+
+            .student-zone-link {
+                display: flex;
+                align-items: center;
+                padding: 0.75rem 1rem;
+                border-radius: 8px;
+                color: white;
+                text-decoration: none;
+                transition: var(--transition);
+                gap: 0.75rem;
+                background-color: rgba(255,255,255,0.15);
+            }
+
+            .student-zone-link:hover {
+                background-color: rgba(255,255,255,0.3);
+            }
+
+            /* Main Content Area */
+            .content-area {
+                background-color: var(--card-bg);
+                border-radius: 12px;
+                box-shadow: var(--shadow);
+                padding: 2rem;
+            }
+
+            .welcome-message {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--primary-color);
+                margin-bottom: 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            .welcome-message i {
+                color: var(--accent-color);
+            }
+
+            /* Form Styles */
             .form-container {
-                padding: 0;
+                max-width: 100%;
             }
-        }
 
-        /* Animation Classes */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
+            .form-title {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--primary-color);
+                margin-bottom: 1.5rem;
+                text-align: center;
+                position: relative;
+                padding-bottom: 0.75rem;
             }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+
+            .form-title::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80px;
+                height: 3px;
+                background-color: var(--accent-color);
             }
-        }
 
-        .animate-fadeIn {
-            animation: fadeIn 0.6s ease-out forwards;
-        }
-
-        /* Loading Spinner */
-        .loading-spinner {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: rgba(0, 0, 0, 0.7);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .loading-spinner.active {
-            display: flex;
-        }
-
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 5px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: var(--primary-color);
-            animation: spin 1s ease-in-out infinite;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
+            .form-group {
+                margin-bottom: 1.5rem;
             }
-        }
-    </style>
-    <script type="text/javascript" src="js/clndr/scw.js"></script>
-</head>
 
-<body>
-    <!-- Loading Spinner -->
+            .form-label {
+                display: block;
+                margin-bottom: 0.5rem;
+                font-weight: 600;
+                color: var(--text-color);
+            }
+
+            .form-control {
+                width: 100%;
+                padding: 0.75rem 1rem;
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                font-size: 1rem;
+                transition: var(--transition);
+                background-color: var(--bg-color);
+            }
+
+            .form-control:focus {
+                outline: none;
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.2);
+            }
+
+            textarea.form-control {
+                min-height: 120px;
+                resize: vertical;
+            }
+
+            .form-note {
+                font-size: 0.85rem;
+                color: var(--light-text);
+                margin-top: 0.5rem;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.75rem 1.5rem;
+                border-radius: 8px;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: var(--transition);
+                text-decoration: none;
+                border: none;
+                gap: 0.5rem;
+            }
+
+            .btn-primary {
+                background-color: var(--primary-color);
+                color: white;
+            }
+
+            .btn-primary:hover {
+                background-color: var(--secondary-color);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            }
+
+            .btn-block {
+                display: block;
+                width: 100%;
+            }
+
+            .text-center {
+                text-align: center;
+            }
+
+            /* Alert Messages */
+            .alert {
+                padding: 1rem;
+                border-radius: 8px;
+                margin-bottom: 1.5rem;
+                font-weight: 600;
+                text-align: center;
+            }
+
+            .alert-success {
+                background-color: rgba(102, 204, 51, 0.2);
+                color: #339900;
+            }
+
+            .alert-error {
+                background-color: rgba(255, 0, 0, 0.2);
+                color: #cc0000;
+            }
+
+            /* Back to Top Button */
+            .back-to-top {
+                position: fixed;
+                bottom: 4rem;
+                right: 2rem;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background: var(--primary-color);
+                color: white;
+                border: none;
+                cursor: pointer;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+                z-index: 100;
+                transition: var(--transition);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+            }
+
+            .back-to-top:hover {
+                transform: scale(1.1);
+                background: var(--secondary-color);
+            }
+
+            /* Dark Mode Toggle */
+            .dark-mode-toggle {
+                position: fixed;
+                bottom: 8rem;
+                right: 2rem;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background: var(--primary-color);
+                color: white;
+                border: none;
+                cursor: pointer;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+                z-index: 100;
+                transition: var(--transition);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+            }
+
+            .dark-mode-toggle:hover {
+                transform: scale(1.1);
+                background: var(--secondary-color);
+            }
+
+            /* Dark Mode */
+            body.dark-mode {
+                --primary-color: #4da6ff;
+                --secondary-color: #3d8bda;
+                --accent-color: #ff7b7b;
+                --text-color: #f0f0f0;
+                --light-text: #b0b0b0;
+                --bg-color: #1a1a1a;
+                --card-bg: #2d2d2d;
+                --border-color: #444;
+                --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            }
+
+            /* Footer */
+            .footer {
+                background-color: #2c3e50;
+                color: white;
+                padding: 3rem 0 60px 0;
+                margin-top: 3rem;
+            }
+
+            .footer-container {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 0 2rem;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 2rem;
+            }
+
+            .footer-logo {
+                font-size: 1.5rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .footer-logo i {
+                color: var(--accent-color);
+            }
+
+            .footer-about {
+                font-size: 0.9rem;
+                opacity: 0.8;
+                margin-bottom: 1.5rem;
+            }
+
+            .social-links {
+                display: flex;
+                gap: 1rem;
+            }
+
+            .social-link {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background-color: rgba(255, 255, 255, 0.1);
+                color: white;
+                transition: var(--transition);
+            }
+
+            .social-link:hover {
+                background-color: var(--primary-color);
+                transform: translateY(-3px);
+            }
+
+            .footer-heading {
+                font-size: 1.1rem;
+                font-weight: 600;
+                margin-bottom: 1.5rem;
+                position: relative;
+                padding-bottom: 0.5rem;
+            }
+
+            .footer-heading::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 40px;
+                height: 2px;
+                background-color: var(--accent-color);
+            }
+
+            .footer-links {
+                list-style: none;
+            }
+
+            .footer-link-item {
+                margin-bottom: 0.75rem;
+            }
+
+            .footer-link {
+                color: rgba(255, 255, 255, 0.8);
+                text-decoration: none;
+                transition: var(--transition);
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .footer-link:hover {
+                color: white;
+                padding-left: 5px;
+            }
+
+            .footer-link i {
+                font-size: 0.7rem;
+            }
+
+            .footer-contact-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.75rem;
+                margin-bottom: 1rem;
+                font-size: 0.9rem;
+                opacity: 0.8;
+            }
+
+            .footer-contact-item i {
+                margin-top: 3px;
+                color: var(--accent-color);
+            }
+
+            /* Fixed Copyright */
+            .copyright {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: #2c3e50;
+                color: white;
+                text-align: center;
+                padding: 1rem 0;
+                font-size: 0.85rem;
+                z-index: 1000;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            body.dark-mode .copyright {
+                background: rgba(0, 0, 0, 0.95);
+            }
+
+            body.dark-mode .secondary-nav {
+                background-color: var(--primary-color);
+            }
+
+            body.dark-mode .student-zone-card {
+                background-color: var(--primary-color);
+            }
+
+            /* Responsive Design */
+            @media (max-width: 1200px) {
+                .dashboard-layout {
+                    grid-template-columns: 240px 1fr;
+                    gap: 1.5rem;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .dashboard-layout {
+                    grid-template-columns: 1fr;
+                }
+
+                .sidebar {
+                    position: static;
+                    height: auto;
+                }
+
+                .secondary-nav {
+                    top: 60px;
+                }
+
+                .main-content {
+                    margin-top: 110px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .navbar {
+                    padding: 1rem;
+                }
+
+                .nav-left, .nav-right {
+                    display: none;
+                }
+
+                .logo {
+                    font-size: 1.2rem;
+                    position: static;
+                    transform: none;
+                    margin: 0 auto;
+                }
+
+                .mobile-menu-btn {
+                    display: block;
+                    position: absolute;
+                    right: 1rem;
+                }
+
+                .container {
+                    padding: 0 1rem;
+                }
+
+                .content-area {
+                    padding: 1.5rem;
+                }
+
+                .form-title {
+                    font-size: 1.25rem;
+                }
+
+                .back-to-top {
+                    bottom: 4rem;
+                    right: 1rem;
+                    width: 45px;
+                    height: 45px;
+                }
+
+                .dark-mode-toggle {
+                    bottom: 8rem;
+                    right: 1rem;
+                    width: 45px;
+                    height: 45px;
+                }
+
+                .copyright {
+                    padding: 0.75rem 0;
+                    font-size: 0.8rem;
+                }
+
+                body {
+                    padding-bottom: 50px;
+                }
+
+                .footer {
+                    padding: 3rem 0 50px 0;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .main-content {
+                    padding: 1rem 0;
+                }
+
+                .footer-container {
+                    grid-template-columns: 1fr;
+                }
+
+                .form-container {
+                    padding: 0;
+                }
+
+                .copyright {
+                    padding: 0.6rem 0;
+                    font-size: 0.75rem;
+                }
+
+                body {
+                    padding-bottom: 45px;
+                }
+
+                .footer {
+                    padding: 3rem 0 45px 0;
+                }
+            }
+
+            /* Animation Classes */
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .animate-fadeIn {
+                animation: fadeIn 0.6s ease-out forwards;
+            }
+
+            /* Loading Spinner */
+            .loading-spinner {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.7);
+                z-index: 9999;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .loading-spinner.active {
+                display: flex;
+            }
+
+            .spinner {
+                width: 50px;
+                height: 50px;
+                border: 5px solid rgba(255, 255, 255, 0.3);
+                border-radius: 50%;
+                border-top-color: var(--primary-color);
+                animation: spin 1s ease-in-out infinite;
+            }
+
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+        </style>
+        <script type="text/javascript" src="js/clndr/scw.js"></script>
+    </head>
+
+    <body>
+        <!-- Loading Spinner -->
         <div class="loading-spinner" id="loadingSpinner">
             <div class="spinner"></div>
         </div>
@@ -750,12 +893,12 @@
         <!-- Navigation -->
         <nav class="navbar" id="navbar">
             <div class="nav-left menu">
-                <a href="index.html"><i class="fas fa-home"></i> Home Page</a>
+                <a href="index.jsp"><i class="fas fa-home"></i> Home</a>
                 <a href="about-us.html"><i class="fas fa-info-circle"></i> About Us</a>
                 <a href="articles.html"><i class="fas fa-newspaper"></i> Our Articles</a>
             </div>
             <div class="logo">
-                <i class="fas fa-graduation-cap"></i> Student Portal
+                <i class="fas fa-graduation-cap"></i> E LEARNING
             </div>
             <div class="nav-right menu">
                 <a href="contact-us.html"><i class="fas fa-envelope"></i> Contact Us</a>
@@ -768,29 +911,14 @@
 
         <!-- Mobile Menu Overlay -->
         <div class="mobile-menu-overlay" id="mobileMenuOverlay">
-            <a href="index.html"><i class="fas fa-home"></i> Home Page</a>
+            <a href="index.jsp"><i class="fas fa-home"></i> Home</a>
             <a href="about-us.html"><i class="fas fa-info-circle"></i> About Us</a>
             <a href="articles.html"><i class="fas fa-newspaper"></i> Our Articles</a>
             <a href="contact-us.html"><i class="fas fa-envelope"></i> Contact Us</a>
             <a href="sitemap.html"><i class="fas fa-sitemap"></i> Site Map</a>
         </div>
 
-        <!-- Secondary Navigation -->
-        <div class="secondary-nav" id="secondaryNav">
-            <nav class="horizontal-nav">
-                <a href="AdminTeacherList.jsp" onclick="myPopup2()"><i class="fas fa-chalkboard-teacher"></i> Teacher List</a>
-                <a href="adminAddTeacher.jsp"><i class="fas fa-user-plus"></i> Add Teacher</a>
-                <a href="adminUpdateTeacher.jsp"><i class="fas fa-user-edit"></i> Update Teacher</a>
-                <a href="adminDeletTeacher.jsp"><i class="fas fa-user-minus"></i> Delete Teacher</a>
-                <a href="adminCourseList.jsp" onclick="myPopup3()"><i class="fas fa-book"></i> Course List</a>
-                <a href="adminAddCourse.jsp"><i class="fas fa-plus-circle"></i> Add Course</a>
-                <a href="adminUpdateCourse.jsp"><i class="fas fa-edit"></i> Update Course</a>
-                <a href="adminDeletCourse.jsp"><i class="fas fa-trash-alt"></i> Delete Course</a>
-                <a href="AdminLogOut"><i class="fas fa-sign-out-alt"></i> Log Out</a>
-            </nav>
-        </div>
-
-    <!-- Main Content -->
+        <!-- Main Content -->
     <main class="main-content">
         <div class="container">
             <div class="dashboard-layout">
@@ -803,12 +931,12 @@
                         </h3>
                         <ul class="student-zone-menu">
                             <li class="student-zone-item">
-                                <a href="#" onclick="myPopup4()" class="student-zone-link">
+                                <a href="adminApprvdStuList.jsp" class="student-zone-link">
                                     <i class="fas fa-check-circle"></i> Approved Students
                                 </a>
                             </li>
                             <li class="student-zone-item">
-                                <a href="#" onclick="myPopup5()" class="student-zone-link">
+                                <a href="adminNtApprvdStuList.jsp" class="student-zone-link">
                                     <i class="fas fa-times-circle"></i> Not Approved
                                 </a>
                             </li>
@@ -823,16 +951,16 @@
                     <!-- Categories Menu -->
                     <div class="sidebar-section">
                         <h4 class="sidebar-title">
-                            <i class="fas fa-list"></i> Categories
+                            <i class="fas fa-list"></i> Teacher Management
                         </h4>
                         <ul class="sidebar-menu">
                             <li class="sidebar-item">
-                                <a href="#" onclick="myPopup2()" class="sidebar-link">
+                                <a href="AdminTeacherList.jsp" onclick="myPopup2()" class="sidebar-link">
                                     <i class="fas fa-chalkboard-teacher"></i> Teacher List
                                 </a>
                             </li>
                             <li class="sidebar-item">
-                                <a href="adminAddTeacher.jsp" class="sidebar-link active">
+                                <a href="adminAddTeacher.jsp" class="sidebar-link">
                                     <i class="fas fa-user-plus"></i> Add Teacher
                                 </a>
                             </li>
@@ -846,11 +974,6 @@
                                     <i class="fas fa-user-minus"></i> Delete Teacher
                                 </a>
                             </li>
-                            <li class="sidebar-item">
-                                <a href="#" class="sidebar-link">
-                                    <i class="fas fa-sign-out-alt"></i>Logout
-                                </a>
-                            </li>
                         </ul>
                     </div>
 
@@ -861,12 +984,12 @@
                         </h4>
                         <ul class="sidebar-menu">
                             <li class="sidebar-item">
-                                <a href="#" onclick="myPopup3()" class="sidebar-link">
+                                <a href="adminCourseList.jsp" onclick="myPopup3()" class="sidebar-link">
                                     <i class="fas fa-list-ul"></i> Course List
                                 </a>
                             </li>
                             <li class="sidebar-item">
-                                <a href="adminAddCourse.jsp" class="sidebar-link">
+                                <a href="adminAddCourse.jsp" class="sidebar-link active">
                                     <i class="fas fa-plus-circle"></i> Add Course
                                 </a>
                             </li>
@@ -889,41 +1012,41 @@
                     <h1 class="welcome-message">
                         <i class="fas fa-user-shield"></i> Welcome, <%=name%>!
                     </h1>
-                    
+
                     <div class="form-container">
-                        <form action="AdminAddTeahcer" method="post" name="frm" onSubmit="return tcherfrmvalidate();">
+                        <form action="addcourse" method="post" enctype="multipart/form-data" name="frm" onsubmit="return tcherfrmvalidate()">
                             <h2 class="form-title">Add Course</h2>
-                            
+
                             <div class="form-group">
-                                <label for="tname" class="form-label">Code</label>
-                                <input type="text" name="tname" id="tname" class="form-control" placeholder="Enter teacher name">
+                                <label class="form-label">Course Code</label>
+                                <input type="text" name="cname" class="form-control" required>
                             </div>
-                            
+
                             <div class="form-group">
-                                <label for="tname" class="form-label">Name</label>
-                                <input type="text" name="tname" id="tname" class="form-control" placeholder="Enter teacher name">
+                                <label class="form-label">Course Name</label>
+                                <input type="text" name="tname" class="form-control" required>
                             </div>
-                            
+
                             <div class="form-group">
-                                <label for="address" class="form-label">Duration</label>
-                                <input type="text" name="address" id="address" class="form-control" placeholder="Enter address">
+                                <label class="form-label">Duration</label>
+                                <input type="text" name="address" class="form-control" required>
                             </div>
-                            
+
                             <div class="form-group">
-                                <label for="qualifctn" class="form-label">Description</label>
-                                <input type="text" name="qualifctn" id="qualifctn" class="form-control" placeholder="Enter qualification">
+                                <label class="form-label">Description</label>
+                                <textarea name="qualifctn" class="form-control" required></textarea>
                             </div>
-                            
+
                             <div class="form-group">
-                                <label for="university" class="form-label">Fee</label>
-                                <input type="number" name="university" id="university" class="form-control" placeholder="Enter university">
+                                <label class="form-label">Fee</label>
+                                <input type="number" name="university" class="form-control" required>
                             </div>
-                            
+
                             <div class="form-group">
-                                <label for="course" class="form-label">Path</label>
-                                <input type="file" name="course" id="course" class="form-control" placeholder="Enter teaching subject">
+                                <label class="form-label">Course File</label>
+                                <input type="file" name="course" class="form-control" required>
                             </div>
-                            
+
                             <div class="form-group">
                                 <button type="submit" class="btn btn-primary btn-block">
                                     <i class="fas fa-plus-circle"></i> Add Course
@@ -941,7 +1064,7 @@
         <div class="footer-container">
             <div class="footer-col">
                 <div class="footer-logo">
-                    <i class="fas fa-graduation-cap"></i> Student Portal
+                    <i class="fas fa-graduation-cap"></i> E LEARNING
                 </div>
                 <p class="footer-about">
                     The official student portal providing access to academic resources, 
@@ -986,7 +1109,7 @@
                 <h4 class="footer-heading">Contact</h4>
                 <div class="footer-contact-item">
                     <i class="fas fa-phone"></i>
-                    <span>24/7 Support: 8.800.146.56.7</span>
+                    <span>24/7 Support: 6306289***</span>
                 </div>
                 <div class="footer-contact-item">
                     <i class="fas fa-envelope"></i>
@@ -994,17 +1117,31 @@
                 </div>
                 <div class="footer-contact-item">
                     <i class="fas fa-map-marker-alt"></i>
-                    <span>123 Campus Drive, University City</span>
+                    <span>Sitapur, Uttar Pradesh, India</span>
                 </div>
             </div>
         </div>
-        <div class="copyright" id="copyright">
-            &copy; Student Portal. All rights reserved. 
-            <span id="copyrightYear"></span>
-        </div>
     </footer>
 
+    <!-- Fixed Copyright -->
+    <div class="copyright" id="copyright">
+        &copy; <span id="currentYear"></span> E LEARNING. All rights reserved.
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </button>
+
     <script>
+        // Set current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
         // Mobile menu toggle
         document.getElementById('mobileMenuBtn').addEventListener('click', function() {
             document.getElementById('mobileMenuOverlay').classList.toggle('active');
@@ -1030,8 +1167,33 @@
             }
         });
         
-        // Set copyright year
-        document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.dark-mode-toggle i');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+            
+            // Save preference to localStorage
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+        
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            const icon = document.querySelector('.dark-mode-toggle i');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
         
         // Form validation functions from original code
         function myPopup2() {
@@ -1055,51 +1217,42 @@
         }
         
         function tcherfrmvalidate() {
-            if(document.frm.tname.value=="") {
-                alert("Please enter Name");
+            if(document.frm.cname.value == "") {
+                alert("Please enter Course Code");
+                document.frm.cname.focus();
+                return false;
+            }
+
+            if(document.frm.tname.value == "") {
+                alert("Please enter Course Name");
                 document.frm.tname.focus();
                 return false;
             }
-            if(document.frm.d_o_j.value=="") {
-                alert("Please enter Date of Joining");
-                document.frm.d_o_j.focus();
-                return false;
-            }
-            if(document.frm.address.value=="") {
-                alert("Please enter Address");
+
+            if(document.frm.address.value == "") {
+                alert("Please enter Duration");
                 document.frm.address.focus();
                 return false;
             }
-            if(document.frm.qualifctn.value=="") {
-                alert("Please enter Qualification");
+
+            if(document.frm.qualifctn.value == "") {
+                alert("Please enter Description");
                 document.frm.qualifctn.focus();
                 return false;
             }
-            if(document.frm.university.value=="") {
-                alert("Please enter University");
+
+            if(document.frm.university.value == "") {
+                alert("Please enter Fee");
                 document.frm.university.focus();
                 return false;
             }
-            if(document.frm.course.value=="") {
-                alert("Please enter Course");
+
+            if(document.frm.course.value == "") {
+                alert("Please choose file");
                 document.frm.course.focus();
                 return false;
             }
-            if(document.frm.mob.value=="") {
-                alert("Please enter Mobile");
-                document.frm.mob.focus();
-                return false;
-            }
-            if (echeck(document.frm.email.value)==false){
-                document.frm.email.value="";
-                document.frm.email.focus();
-                return false;
-            }
-            if(document.frm.pswd.value=="") {
-                alert("Please enter Password");
-                document.frm.pswd.focus();
-                return false;
-            }
+
             return true;
         }
 
@@ -1147,6 +1300,11 @@
 
             return true
         }
+        
+        // Form submission loading indicator
+        document.querySelector('form').addEventListener('submit', function() {
+            document.getElementById('loadingSpinner').classList.add('active');
+        });
     </script>
 </body>
 </html>

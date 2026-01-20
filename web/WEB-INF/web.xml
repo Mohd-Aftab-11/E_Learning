@@ -68,6 +68,30 @@
         <servlet-name>StuSubmitAnswr</servlet-name>
         <servlet-class>Student.StuSubmitAnswr</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>addcourse</servlet-name>
+        <servlet-class>admin.addcourse</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>Addcourse</servlet-name>
+        <servlet-class>admin.Addcourse</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>AddCourse</servlet-name>
+        <servlet-class>admin.AddCourse</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>AddAppointment</servlet-name>
+        <servlet-class>admin.AddAppointment</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>AddFeedback</servlet-name>
+        <servlet-class>admin.AddFeedback</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ContactServlet</servlet-name>
+        <servlet-class>admin.ContactServlet</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>StuRegistr</servlet-name>
         <url-pattern>/StuRegistr</url-pattern>
@@ -135,6 +159,18 @@
     <servlet-mapping>
         <servlet-name>StuSubmitAnswr</servlet-name>
         <url-pattern>/StuSubmitAnswr</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AddAppointment</servlet-name>
+        <url-pattern>/AddAppointment</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AddFeedback</servlet-name>
+        <url-pattern>/AddFeedback</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ContactServlet</servlet-name>
+        <url-pattern>/ContactServlet</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>
